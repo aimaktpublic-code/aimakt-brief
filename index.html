@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Intake Form — Creative Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #070A00;
+    --paper: #ffffff;
+    --cream: #f7f7f5;
+    --accent: #BAFE00;
+    --accent2: #BAFE00;
+    --muted: #888880;
+    --border: #e8e8e4;
+    --white: #ffffff;
+    --section-bg: #fafafa;
+    --tag-bg: #f4f4f0;
+    --font-heading: 'League Gothic', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --ls-body: -0.025em;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: var(--ls-body);
+    color: #070A00;
+    min-height: 100vh;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .header {
+    background: #070A00;
+    border-bottom: 1px solid #070A00;
+    color: #ffffff;
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: 'PROJECT BRIEF';
+    font-family: var(--font-heading);
+    font-size: 220px;
+    line-height: 0.85;
+    color: rgba(186,254,0,0.03);
+    position: absolute;
+    right: -30px;
+    top: 0px;
+    pointer-events: none;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  .header-tag {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #BAFE00;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: #BAFE00;
+  }
+  .header h1 {
+    font-family: var(--font-heading);
+    font-size: 96px;
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+  .header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    letter-spacing: var(--ls-body);
+    max-width: 440px;
+    line-height: 1.7;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: #070A00;
+    border-bottom: 1px solid rgba(186,254,0,0.15);
+    padding: 0 48px 24px;
+  }
+  .progress-steps {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .progress-step {
+    flex: 1;
+    height: 2px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 1px;
+    transition: background 0.4s;
+  }
+  .progress-step.active { background: #BAFE00; }
+  .progress-step.done { background: rgba(186,254,0,0.4); }
+  .progress-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4);
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+
+  /* FORM WRAPPER */
+  .form-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 32px 100px;
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    animation: fadeUp 0.4s ease both;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e8e8e4;
+  }
+  .section-num {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #070A00;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-num::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: #BAFE00;
+  }
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 56px;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    margin-bottom: 12px;
+    color: #070A00;
+    text-transform: uppercase;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: #888880;
+    font-weight: 400;
+    letter-spacing: var(--ls-body);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--section-bg);
+    border: 1px solid #e8e8e4;
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 12px;
+  }
+
+  /* FIELD */
+  .field {
+    margin-bottom: 24px;
+  }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    color: #444440;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  label .req { color: var(--accent); margin-left: 3px; }
+  label .hint {
+    font-weight: 300;
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    background: #ffffff;
+    border: 1.5px solid #e0e0da;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: var(--ls-body);
+    color: #070A00;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #BAFE00;
+    box-shadow: 0 0 0 3px rgba(186,254,0,0.12);
+    background: #ffffff;
+  }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23070A00' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  /* RADIO / CHECKBOX GROUPS */
+  .option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--tag-bg);
+    border: 1px solid #e0e0da;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: var(--ls-body);
+    color: #333330;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .option-btn input { display: none; }
+  .option-btn:hover { border-color: #070A00; background: #f4f4f0; }
+  .option-btn.selected {
+    border-color: #070A00;
+    background: #070A00;
+    font-weight: 500;
+    color: #BAFE00;
+  }
+  .option-btn .dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #c8c8c0;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .option-btn.selected .dot {
+    background: var(--accent);
+    border-color: #BAFE00;
+  }
+  .option-btn .check {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid #c8c8c0;
+    flex-shrink: 0;
+    transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.selected .check {
+    background: var(--accent);
+    border-color: #BAFE00;
+  }
+  .option-btn.selected .check::after {
+    content: '';
+    width: 7px; height: 4px;
+    border-left: 1.5px solid white;
+    border-bottom: 1.5px solid white;
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  /* SERVICE CARDS */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .service-card {
+    position: relative;
+    border: 1px solid #e8e8e4;
+    border-radius: 4px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+    overflow: hidden;
+    height: 110px;
+    background-size: cover;
+    background-position: center;
+    background-color: #0f1500;
+    background-image: linear-gradient(135deg, #0f1500 0%, #1a2200 100%);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(7,10,0,0.78) 0%, rgba(7,10,0,0.62) 100%);
+    transition: background 0.25s ease;
+    z-index: 1;
+  }
+  .service-card:hover::before {
+    background: linear-gradient(135deg, rgba(7,10,0,0.88) 0%, rgba(7,10,0,0.75) 100%);
+  }
+  .service-card.selected::before {
+    background: linear-gradient(135deg, rgba(186,254,0,0.82) 0%, rgba(140,200,0,0.72) 100%);
+  }
+  .service-card input { display: none; }
+  .service-card:hover {
+    border-color: #070A00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+  .service-card.selected {
+    border-color: #BAFE00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(186,254,0,0.2);
+  }
+  .svc-card-inner {
+    position: relative;
+    z-index: 2;
+    padding: 18px 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .service-card .svc-name {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: var(--ls-body);
+    color: #ffffff;
+    line-height: 1.3;
+  }
+  .service-card.selected .svc-name { color: #070A00; }
+  .service-card .svc-cat {
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .service-card.selected .svc-cat { color: rgba(7,10,0,0.6); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: #e8e8e4;
+    margin: 28px 0;
+  }
+
+  /* SCALE */
+  .scale-wrap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .scale-btn {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    border: 1.5px solid #e0e0da;
+    background: #f4f4f0;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .scale-btn:hover { border-color: var(--accent2); }
+  .scale-btn.selected { background: #BAFE00; border-color: #BAFE00; color: #070A00; }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* REVIEW */
+  .review-section { margin-bottom: 28px; }
+  .review-section-title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #BAFE00;
+    border-bottom: 1px solid #e8e8e4;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .review-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .review-q {
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    min-width: 200px;
+    color: #aaaaaa;
+  }
+  .review-a { color: #070A00; flex: 1; line-height: 1.7; font-size: 13px; letter-spacing: var(--ls-body); }
+
+  /* BUTTONS */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 14px 32px;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #BAFE00;
+    color: #070A00;
+  }
+  .btn-primary:hover { background: #a8e600; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(186,254,0,0.25); }
+  .btn-secondary {
+    background: transparent;
+    border: 1.5px solid #e0e0da;
+    color: #070A00;
+  }
+  .btn-secondary:hover { border-color: #070A00; }
+  .btn-success {
+    background: #BAFE00;
+    color: #070A00;
+  }
+  .btn-success:hover { background: #a8e600; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(186,254,0,0.25); }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 80px 40px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .success-screen.active { display: block; }
+  .success-icon {
+    width: 80px; height: 80px;
+    background: #BAFE00;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+    color: #ffffff;
+  }
+  .success-screen h2 {
+    font-family: var(--font-heading);
+    font-size: 72px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #070A00;
+    margin-bottom: 12px;
+  }
+  .success-screen p { color: #888880; font-size: 15px; line-height: 1.6; max-width: 400px; margin: 0 auto 24px; }
+  .success-ref {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    background: #f4f4f0;
+    border: 1px solid #e0e0da;
+    border-radius: 3px;
+    padding: 8px 16px;
+    display: inline-block;
+    color: #888880;
+    letter-spacing: 1px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(7,10,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 40px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    animation: fadeUp 0.3s ease;
+  }
+  .modal-icon { font-size: 48px; margin-bottom: 16px; }
+  .modal h3 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #070A00;
+  }
+  .modal p { color: #888880; font-size: 13px; letter-spacing: var(--ls-body); line-height: 1.7; margin-bottom: 28px; }
+  .modal-btns { display: flex; gap: 12px; justify-content: center; }
+
+  /* APPS SCRIPT INSTRUCTIONS */
+  .script-box {
+    background: var(--ink);
+    color: #a8e6cf;
+    border-radius: 12px;
+    padding: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin-top: 16px;
+    white-space: pre;
+  }
+  .notice {
+    background: #0f1500;
+    border: 1.5px solid #BAFE00;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    color: #ffffff;
+  }
+  .notice strong { color: var(--accent); }
+
+  /* REQUIRED asterisk notice */
+  .req-note {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 28px;
+  }
+  .req-note span { color: #BAFE00; }
+
+
+  /* OTHERS CARD */
+  .service-card.others-card {
+    background: #070A00 !important;
+    background-image: none !important;
+    border: 1.5px dashed #c8c8c0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .service-card.others-card::before { display: none; }
+  .service-card.others-card .svc-card-inner {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .service-card.others-card .svc-name {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+  }
+  .service-card.others-card.selected {
+    border-color: #BAFE00;
+    border-style: solid;
+  }
+  .service-card.others-card .svc-plus {
+    font-size: 28px;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 6px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .service-card.others-card:hover .svc-plus,
+  .service-card.others-card.selected .svc-plus { color: #BAFE00; }
+
+  /* OTHERS INPUT PANEL */
+  .others-panel {
+    display: none;
+    background: #fafafa;
+    border: 1px solid #e8e8e4;
+    border-radius: 4px;
+    padding: 24px;
+    margin-top: 12px;
+    animation: fadeUp 0.3s ease both;
+  }
+  .others-panel.visible { display: block; }
+  .others-panel-title {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 14px;
+  }
+  .others-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .others-input-row input {
+    flex: 1;
+    background: #ffffff;
+    border: 1.5px solid #e0e0da;
+    border-radius: 3px;
+    padding: 11px 14px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: var(--ls-body);
+    color: #070A00;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .others-input-row input:focus {
+    border-color: #BAFE00;
+    box-shadow: 0 0 0 3px rgba(186,254,0,0.12);
+  }
+  .others-input-row input::placeholder { color: #bbb; }
+  .others-add-btn {
+    padding: 11px 20px;
+    background: #070A00;
+    color: #BAFE00;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .others-add-btn:hover { background: #1a2200; }
+  .custom-services-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .custom-svc-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: #070A00;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: var(--ls-body);
+    color: #BAFE00;
+    animation: fadeUp 0.2s ease both;
+  }
+  .custom-svc-tag button {
+    background: none;
+    border: none;
+    color: rgba(186,254,0,0.5);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.15s;
+  }
+  .custom-svc-tag button:hover { color: #BAFE00; }
+
+
+  /* ADD MORE OPTION ROW */
+  .addmore-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .addmore-input {
+    flex: 1;
+    background: #ffffff;
+    border: 1.5px dashed #c8c8c0;
+    border-radius: 3px;
+    padding: 9px 14px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: var(--ls-body);
+    color: #070A00;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .addmore-input:focus { border-color: #BAFE00; border-style: solid; }
+  .addmore-input::placeholder { color: #bbb; }
+  .addmore-btn {
+    padding: 9px 16px;
+    background: #070A00;
+    color: #BAFE00;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .addmore-btn:hover { background: #1a2200; }
+
+
+  .field-group-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #888880;
+    margin-bottom: 12px;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Creative Strategy Agency · Client Intake</div>
+  <h1>Project Brief</h1>
+  <p>Help us understand your vision. Fill out this form and we'll prepare a tailored proposal just for you.</p>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-steps" id="progressSteps"></div>
+  <div class="progress-label" id="progressLabel">Step 1 of 6</div>
+</div>
+
+<div class="form-wrap">
+
+  <!-- SECTION 1: CLIENT TYPE -->
+  <div class="section active" id="sec1">
+    <div class="section-header">
+      <div class="section-num">01 — Who are you?</div>
+      <div class="section-title">Client Details</div>
+      <div class="section-desc">Tell us about yourself or your organization.</div>
+    </div>
+    <p class="req-note"><span>*</span> Required fields</p>
+
+    <div class="card">
+
+      <!-- CLIENT TYPE TOGGLE -->
+      <div class="field">
+        <label>Are you a... <span class="req">*</span></label>
+        <div class="option-group" id="clientTypeGroup">
+          <label class="option-btn" data-radio="clientType" data-val="Company">
+            <input type="radio" name="clientType" value="Company">
+            <span class="dot"></span> Company / Organization
+          </label>
+          <label class="option-btn" data-radio="clientType" data-val="Individual">
+            <input type="radio" name="clientType" value="Individual">
+            <span class="dot"></span> Individual / Freelancer
+          </label>
+        </div>
+      </div>
+
+      <!-- ── COMPANY FIELDS ── -->
+      <div id="companyFields" style="display:none">
+        <div class="divider"></div>
+        <div class="field-group-label">Company Information</div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Company Name <span class="req">*</span></label>
+            <input type="text" id="companyName" placeholder="Acme Inc.">
+          </div>
+          <div class="field">
+            <label>Industry / Sector</label>
+            <input type="text" id="industry" placeholder="e.g. Fashion, Tech, F&B">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Company Website</label>
+            <input type="url" id="companyWebsite" placeholder="https://yourcompany.com">
+          </div>
+          <div class="field">
+            <label>Company Address</label>
+            <input type="text" id="companyAddress" placeholder="e.g. Downtown Dubai, UAE">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Company Email <span class="req">*</span></label>
+            <input type="email" id="companyEmail" placeholder="hello@company.com">
+          </div>
+          <div class="field">
+            <label>Company Phone <span class="req">*</span></label>
+            <input type="tel" id="companyPhone" placeholder="+971 4 000 0000">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="field-group-label">Authorized Person</div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="authPerson" placeholder="Full name of the point of contact">
+          </div>
+          <div class="field">
+            <label>Job Title</label>
+            <input type="text" id="jobTitle" placeholder="e.g. Marketing Director">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Direct Email</label>
+            <input type="email" id="authEmail" placeholder="person@company.com">
+          </div>
+          <div class="field">
+            <label>Direct Phone / WhatsApp</label>
+            <input type="tel" id="authPhone" placeholder="+971 50 000 0000">
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INDIVIDUAL FIELDS ── -->
+      <div id="individualFields" style="display:none">
+        <div class="divider"></div>
+        <div class="field-group-label">Your Details</div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="indName" placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label>What do you do?</label>
+            <input type="text" id="indRole" placeholder="e.g. Startup founder, Artist">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="indEmail" placeholder="you@email.com">
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="indPhone" placeholder="+971 50 000 0000">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>City / Country</label>
+            <input type="text" id="indLocation" placeholder="e.g. Dubai, UAE">
+          </div>
+          <div class="field">
+            <label>Website / Portfolio</label>
+            <input type="url" id="indWebsite" placeholder="https://yoursite.com">
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SHARED FINAL FIELD ── -->
+      <div class="divider"></div>
+      <div class="field">
+        <label>How did you hear about us?</label>
+        <select id="referral">
+          <option value="">Select...</option>
+          <option>Instagram</option>
+          <option>LinkedIn</option>
+          <option>Google Search</option>
+          <option>Referral from someone</option>
+          <option>Behance / Portfolio</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: BUSINESS BACKGROUND -->
+  <div class="section" id="sec2">
+    <div class="section-header">
+      <div class="section-num">02 — Your World</div>
+      <div class="section-title">Business Background</div>
+      <div class="section-desc">Help us understand who you are and what you're trying to achieve.</div>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label>What does your business do? <span class="req">*</span></label>
+        <textarea id="businessDesc" placeholder="Give us a brief overview of your business, what you offer and who you serve..."></textarea>
+      </div>
+      <div class="field">
+        <label>Who is your target audience?</label>
+        <input type="text" id="targetAudience" placeholder="e.g. Young professionals aged 25–35 in urban areas">
+      </div>
+      <div class="field">
+        <label>Who are your main competitors?</label>
+        <input type="text" id="competitors" placeholder="Mention 2–3 competitor names or describe them">
+      </div>
+      <div class="field">
+        <label>What makes you unique from competitors?</label>
+        <textarea id="uniqueness" placeholder="Your USP, differentiator, or what sets you apart..." style="min-height:80px"></textarea>
+      </div>
+      <div class="field">
+        <label>What are your brand values or personality traits?</label>
+        <input type="text" id="brandValues" placeholder="e.g. Bold, Minimal, Trustworthy, Playful, Luxurious">
+      </div>
+      <div class="field">
+        <label>Do you have existing brand assets?</label>
+        <div class="option-group" id="brandAssetsGroup">
+          <label class="option-btn" data-radio="brandAssets" data-val="Yes — full brand kit"><input type="radio" name="brandAssets" value="Yes — full brand kit"><span class="dot"></span>Yes — full brand kit</label>
+          <label class="option-btn" data-radio="brandAssets" data-val="Partial (logo only or colors only)"><input type="radio" name="brandAssets" value="Partial (logo only or colors only)"><span class="dot"></span>Partial assets</label>
+          <label class="option-btn" data-radio="brandAssets" data-val="No — starting fresh"><input type="radio" name="brandAssets" value="No — starting fresh"><span class="dot"></span>Starting fresh</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SERVICE SELECTION -->
+  <div class="section" id="sec3">
+    <div class="section-header">
+      <div class="section-num">03 — What Do You Need?</div>
+      <div class="section-title">Select Services</div>
+      <div class="section-desc">Choose all services you're interested in. We'll ask tailored questions for each.</div>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- OTHERS PANEL -->
+    <div class="others-panel" id="othersPanel">
+      <div class="others-panel-title">+ Add Custom Service</div>
+      <div class="others-input-row">
+        <input type="text" id="othersInput" placeholder="e.g. Jingle composition, Mural art, NFT design..." data-enteradd="others">
+        <button class="others-add-btn" onclick="addCustomService()">Add →</button>
+      </div>
+      <div class="custom-services-list" id="customServicesList"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: SERVICE QUESTIONS -->
+  <div class="section" id="sec4">
+    <div class="section-header">
+      <div class="section-num">04 — Project Details</div>
+      <div class="section-title">Service Questions</div>
+      <div class="section-desc">Tailored questions based on your selected services.</div>
+    </div>
+    <div id="serviceQuestionsWrap"></div>
+  </div>
+
+  <!-- SECTION 5: TIMELINE & BUDGET -->
+  <div class="section" id="sec5">
+    <div class="section-header">
+      <div class="section-num">05 — Planning</div>
+      <div class="section-title">Timeline & Budget</div>
+      <div class="section-desc">Help us plan the right scope and timeline for your project.</div>
+    </div>
+    <div class="card">
+      <div class="field">
+        <label>When do you need this completed? <span class="req">*</span></label>
+        <div class="option-group" id="timelineGroup">
+          <label class="option-btn" data-radio="timeline" data-val="ASAP (within 2 weeks)"><input type="radio" name="timeline" value="ASAP (within 2 weeks)"><span class="dot"></span>ASAP (2 weeks)</label>
+          <label class="option-btn" data-radio="timeline" data-val="1 Month"><input type="radio" name="timeline" value="1 Month"><span class="dot"></span>1 Month</label>
+          <label class="option-btn" data-radio="timeline" data-val="2–3 Months"><input type="radio" name="timeline" value="2–3 Months"><span class="dot"></span>2–3 Months</label>
+          <label class="option-btn" data-radio="timeline" data-val="3–6 Months"><input type="radio" name="timeline" value="3–6 Months"><span class="dot"></span>3–6 Months</label>
+          <label class="option-btn" data-radio="timeline" data-val="Flexible"><input type="radio" name="timeline" value="Flexible"><span class="dot"></span>Flexible</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Do you have a specific deadline date?</label>
+        <input type="date" id="deadlineDate">
+      </div>
+      <div class="field">
+        <label>What is your priority for this project?</label>
+        <div class="option-group" id="priorityGroup">
+          <label class="option-btn" data-radio="priority" data-val="Speed — Deliver fast"><input type="radio" name="priority" value="Speed — Deliver fast"><span class="dot"></span>Speed</label>
+          <label class="option-btn" data-radio="priority" data-val="Quality — Best output, take time"><input type="radio" name="priority" value="Quality — Best output, take time"><span class="dot"></span>Quality</label>
+          <label class="option-btn" data-radio="priority" data-val="Cost — Within budget"><input type="radio" name="priority" value="Cost — Within budget"><span class="dot"></span>Budget</label>
+          <label class="option-btn" data-radio="priority" data-val="Balanced"><input type="radio" name="priority" value="Balanced"><span class="dot"></span>Balanced</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Approximate budget</label>
+        <input type="text" id="budget" placeholder="e.g. $3,000 or To be discussed">
+      </div>
+      <div class="field">
+        <label>Have you worked with a creative agency before?</label>
+        <div class="option-group" id="prevAgencyGroup">
+          <label class="option-btn" data-radio="prevAgency" data-val="Yes"><input type="radio" name="prevAgency" value="Yes"><span class="dot"></span>Yes</label>
+          <label class="option-btn" data-radio="prevAgency" data-val="No"><input type="radio" name="prevAgency" value="No"><span class="dot"></span>No</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Preferred communication method</label>
+        <div class="option-group" id="commGroup">
+          <label class="option-btn" data-check="comm" data-val="Email"><input type="checkbox" name="comm" value="Email"><span class="check"></span>Email</label>
+          <label class="option-btn" data-check="comm" data-val="WhatsApp"><input type="checkbox" name="comm" value="WhatsApp"><span class="check"></span>WhatsApp</label>
+          <label class="option-btn" data-check="comm" data-val="Video Call"><input type="checkbox" name="comm" value="Video Call"><span class="check"></span>Video Call</label>
+          <label class="option-btn" data-check="comm" data-val="In-person"><input type="checkbox" name="comm" value="In-person"><span class="check"></span>In-person</label>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="field">
+        <label>What does success look like to you?</label>
+        <textarea id="successLooks" placeholder="Describe the ideal outcome. What would make you say 'wow, they nailed it!'?" style="min-height:80px"></textarea>
+      </div>
+      <div class="field">
+        <label>Anything else we should know?</label>
+        <textarea id="extraNotes" placeholder="Special requirements, sensitivities, inspirations, or anything on your mind..." style="min-height:80px"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: REVIEW -->
+  <div class="section" id="sec6">
+    <div class="section-header">
+      <div class="section-num">06 — Almost Done</div>
+      <div class="section-title">Review Your Answers</div>
+      <div class="section-desc">Please take a moment to review everything before submitting. You can go back and edit anything.</div>
+    </div>
+    <div id="reviewContent"></div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <h2>Brief Submitted!</h2>
+    <p>Your project brief has been received. We'll review everything and reach out within 1–2 business days with a tailored proposal.</p>
+    <div class="success-ref" id="refNumber">REF — Loading...</div>
+  </div>
+
+  <!-- NAV BUTTONS -->
+  <div class="btn-row" id="navBtns">
+    <button class="btn btn-secondary" id="btnBack" onclick="goBack()" style="display:none">← Back</button>
+    <button class="btn btn-primary" id="btnNext" onclick="goNext()">Continue →</button>
+    <button class="btn btn-success" id="btnSubmit" onclick="showConfirm()" style="display:none">Submit Brief ✓</button>
+  </div>
+
+</div><!-- end form-wrap -->
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-icon">📋</div>
+    <h3>Ready to Submit?</h3>
+    <p>Please confirm that all your answers are correct. Once submitted, your brief will be saved and our team will be notified.</p>
+    <div class="modal-btns">
+      <button class="btn btn-secondary" onclick="closeModal()">Go Back & Edit</button>
+      <button class="btn btn-success" onclick="submitForm()">Yes, Submit!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const SERVICES = [
+  { id:'posters', name:'Poster Design', icon:'🎨', cat:'Print & Visual' },
+  { id:'brandguidelines', name:'Brand Guidelines', icon:'📐', cat:'Branding' },
+  { id:'brandbook', name:'Brand Book', icon:'📖', cat:'Branding' },
+  { id:'logodesign', name:'Full Logo Design', icon:'✦', cat:'Branding' },
+  { id:'pitchdeck', name:'Pitch Deck', icon:'📊', cat:'Presentations' },
+  { id:'offlinemarketing', name:'Offline Marketing', icon:'🖨️', cat:'Marketing' },
+  { id:'socialcontent', name:'Social Media Content', icon:'📱', cat:'Marketing' },
+  { id:'digitalmarketing', name:'Digital Marketing Strategy', icon:'📈', cat:'Marketing' },
+  { id:'websitedesign', name:'Website Design (UI/UX)', icon:'🖥️', cat:'Digital' },
+  { id:'appdesign', name:'App Design (UI/UX)', icon:'📲', cat:'Digital' },
+  { id:'websitedev', name:'Website Development', icon:'</>', cat:'Development' },
+  { id:'appdev', name:'App Development', icon:'⚙️', cat:'Development' },
+  { id:'videoediting', name:'Video Editing', icon:'🎬', cat:'Motion' },
+  { id:'motiondesign', name:'Motion Graphics', icon:'✨', cat:'Motion' },
+  { id:'aiadcreation', name:'AI Ad Creation', icon:'🤖', cat:'AI & Innovation' },
+  { id:'art3d', name:'3D Art Creation', icon:'🧊', cat:'3D & Immersive' },
+  { id:'animation3d', name:'3D Animation', icon:'🎭', cat:'3D & Immersive' },
+  { id:'photography', name:'Photography Direction', icon:'📷', cat:'Content' },
+  { id:'copywriting', name:'Copywriting & Content', icon:'✍️', cat:'Content' },
+  { id:'packaging', name:'Packaging Design', icon:'📦', cat:'Print & Visual' },
+  { id:'exhibition', name:'Exhibition & Event Design', icon:'🏛️', cat:'Experiential' },
+  { id:'uiux', name:'UX Research & Strategy', icon:'🔍', cat:'Strategy' },
+];
+
+const SERVICE_QUESTIONS = {
+  posters: [
+    { id:'poster_purpose', label:'What is the poster for?', type:'textarea', placeholder:'Event, product launch, awareness campaign...' },
+    { id:'poster_size', label:'What size/format do you need?', type:'radio', options:['A4','A3','A2','Custom Size','Multiple sizes'] },
+    { id:'poster_qty', label:'How many poster designs do you need?', type:'text', placeholder:'e.g. 3 posters' },
+    { id:'poster_print', label:'Will this be printed or used digitally?', type:'radio', options:['Print only','Digital only','Both'] },
+    { id:'poster_ref', label:'Any visual references or style inspirations?', type:'text', placeholder:'Links or describe the style' },
+  ],
+  brandguidelines: [
+    { id:'bg_existing', label:'Do you have an existing brand to document or are we building from scratch?', type:'radio', options:['Documenting existing brand','Building from scratch','Refreshing existing brand'] },
+    { id:'bg_scope', label:'What should the guidelines cover?', type:'checkbox-addmore', options:['Logo usage','Color palette','Typography','Imagery style','Tone of voice','Social media templates','Business stationery'] },
+    { id:'bg_pages', label:'How comprehensive do you need the guidelines?', type:'radio', options:['Concise (10–20 pages)','Standard (20–40 pages)','Comprehensive (40+ pages)'] },
+    { id:'bg_format', label:'What format do you need?', type:'checkbox', options:['PDF','Editable design file (Figma/Adobe)','Both'] },
+  ],
+  brandbook: [
+    { id:'bb_story', label:'Does your brand have an existing brand story or mission statement?', type:'radio', options:['Yes','No — need help creating one','Partial'] },
+    { id:'bb_scope', label:'What should the brand book include?', type:'checkbox', options:['Brand story & vision','Mission & values','Visual identity','Voice & tone','Target audience persona','Competitor landscape','Brand applications'] },
+    { id:'bb_pages', label:'Approximate length expected?', type:'select', options:['Under 20 pages','20–40 pages','40–60 pages','60+ pages'] },
+  ],
+  logodesign: [
+    { id:'logo_type', label:'What style of logo are you looking for?', type:'checkbox', options:['Wordmark (text only)','Lettermark (initials)','Icon/Symbol','Combination mark','Emblem'] },
+    { id:'logo_feel', label:'What feeling should the logo convey?', type:'text', placeholder:'e.g. Trustworthy, Playful, Luxurious, Bold, Minimal' },
+    { id:'logo_colors', label:'Do you have preferred colors?', type:'text', placeholder:'Colors, hex codes, or describe the palette' },
+    { id:'logo_concepts', label:'How many concepts would you like to see?', type:'select', options:['2 concepts','3 concepts','5 concepts'] },
+    { id:'logo_refs', label:'Share logos you like or dislike (and why)', type:'textarea', placeholder:'Links, names, or descriptions of reference logos...' },
+    { id:'logo_files', label:'What file formats do you need?', type:'checkbox', options:['PNG','SVG','PDF','EPS','AI','All formats'] },
+  ],
+  pitchdeck: [
+    { id:'pd_purpose', label:'What is this pitch deck for?', type:'radio', options:['Investor funding','Client proposal','Internal presentation','Partnership / MOU','Competition'] },
+    { id:'pd_slides', label:'Approximately how many slides?', type:'text', placeholder:'e.g. 15 slides' },
+    { id:'pd_content', label:'Do you have the content/copy ready?', type:'radio', options:['Yes, fully written','Partially written','No — need full copywriting help'] },
+    { id:'pd_data', label:'Will there be charts or data visualization?', type:'radio', options:['Yes','No','Maybe'] },
+    { id:'pd_format', label:'What format is needed?', type:'checkbox', options:['PowerPoint','Google Slides','PDF','Keynote'] },
+    { id:'pd_amount', label:'What funding or deal amount is involved (optional)?', type:'text', placeholder:'e.g. $2M seed round' },
+  ],
+  offlinemarketing: [
+    { id:'om_materials', label:'What materials do you need?', type:'checkbox', options:['Brochures','Flyers','Business cards','Banners/Roll-ups','Billboards','Signage','Merchandise','Menus','Catalogues'] },
+    { id:'om_campaign', label:'Is this for a specific campaign or general use?', type:'radio', options:['Specific campaign','General brand materials','Both'] },
+    { id:'om_print', label:'Do you need us to coordinate printing?', type:'radio', options:['Yes','No — design only','Not sure yet'] },
+    { id:'om_dist', label:'Where will these be distributed?', type:'text', placeholder:'Events, stores, mailings, locations...' },
+  ],
+  socialcontent: [
+    { id:'sc_platforms', label:'Which platforms?', type:'checkbox', options:['Instagram','Facebook','LinkedIn','TikTok','Twitter/X','YouTube','Pinterest','Snapchat'] },
+    { id:'sc_type', label:'What type of content?', type:'checkbox', options:['Static posts','Stories/Reels','Carousels','Video content','Infographics','Ads'] },
+    { id:'sc_freq', label:'How many posts per week/month?', type:'text', placeholder:'e.g. 5 posts/week' },
+    { id:'sc_strategy', label:'Do you need a content strategy or just execution?', type:'radio', options:['Strategy + execution','Execution only','Strategy only'] },
+  ],
+  digitalmarketing: [
+    { id:'dm_channels', label:'Which marketing channels are you interested in?', type:'checkbox', options:['SEO','Google Ads (PPC)','Social Media Ads','Email Marketing','Influencer Marketing','Content Marketing','WhatsApp Marketing'] },
+    { id:'dm_goal', label:'What is your main marketing goal?', type:'radio', options:['Brand awareness','Lead generation','Sales/Conversions','Customer retention','All of the above'] },
+    { id:'dm_current', label:'Do you currently run any digital marketing?', type:'radio', options:['Yes, actively','Was running, paused','No, starting fresh'] },
+    { id:'dm_monthly', label:'Monthly ad spend budget (if applicable)?', type:'text', placeholder:'e.g. $2,000/mo' },
+  ],
+  websitedesign: [
+    { id:'wd_type', label:'What type of website?', type:'radio', options:['Portfolio','Business/Corporate','E-commerce','Landing page','Blog','Marketplace','SaaS product'] },
+    { id:'wd_pages', label:'How many pages?', type:'select', options:['1–3 pages','4–8 pages','9–15 pages','15+ pages'] },
+    { id:'wd_existing', label:'Do you have an existing website?', type:'radio', options:['Yes — full redesign','Yes — partial update','No — brand new'] },
+    { id:'wd_ecom', label:'Do you need e-commerce / online payments?', type:'radio', options:['Yes','No','Maybe later'] },
+    { id:'wd_copy', label:'Do you have website copy (text content) ready?', type:'radio', options:['Yes, all ready','Partially ready','No, need copywriting help'] },
+    { id:'wd_refs', label:'Share 2–3 websites you love (for style reference)', type:'text', placeholder:'URLs or describe the style...' },
+  ],
+  appdesign: [
+    { id:'ad_platform', label:'What platform?', type:'checkbox', options:['iOS (iPhone)','Android','Web App','All platforms'] },
+    { id:'ad_type', label:'What type of app?', type:'radio', options:['Consumer app','Business/B2B tool','E-commerce app','Social/Community app','Utility app','Other'] },
+    { id:'ad_screens', label:'Approximately how many screens?', type:'select', options:['Under 10','10–20','20–40','40+'] },
+    { id:'ad_research', label:'Do you need UX research before design?', type:'radio', options:['Yes','No','Not sure'] },
+    { id:'ad_proto', label:'Do you need a clickable prototype?', type:'radio', options:['Yes','No','Maybe'] },
+  ],
+  websitedev: [
+    { id:'wdev_cms', label:'Do you need a CMS (to edit content yourself)?', type:'radio', options:['Yes','No','Not sure'] },
+    { id:'wdev_platform', label:'Preferred platform/technology?', type:'radio', options:['WordPress','Webflow','Shopify','Custom code','No preference'] },
+    { id:'wdev_integrations', label:'What integrations do you need?', type:'checkbox', options:['Payment gateway','CRM','Email marketing','Analytics','Booking system','API integration','None'] },
+    { id:'wdev_hosting', label:'Do you have hosting/domain or need help with it?', type:'radio', options:['I have both','I have domain only','Need both','Need guidance'] },
+    { id:'wdev_seo', label:'Do you need SEO setup?', type:'radio', options:['Yes','No','Not sure'] },
+  ],
+  appdev: [
+    { id:'adev_platform', label:'What platform to build for?', type:'checkbox', options:['iOS','Android','Both (cross-platform)','Web App'] },
+    { id:'adev_features', label:'What core features does the app need?', type:'textarea', placeholder:'Login/auth, user profiles, payments, chat, maps, notifications...' },
+    { id:'adev_backend', label:'Do you need a backend/database?', type:'radio', options:['Yes','No','Not sure'] },
+    { id:'adev_existing', label:'Do you have a design/wireframes ready?', type:'radio', options:['Yes, fully designed','Wireframes only','No design yet'] },
+    { id:'adev_mvp', label:'Are you looking for an MVP or full product?', type:'radio', options:['MVP (core features only)','Full product','Phased development'] },
+  ],
+  videoediting: [
+    { id:'ve_type', label:'What type of video?', type:'checkbox', options:['Brand/Promo video','Social media reels','Documentary','Event highlight','Product showcase','Training/Tutorial','Testimonial'] },
+    { id:'ve_footage', label:'Do you have footage ready?', type:'radio', options:['Yes, all footage ready','Partially ready','No — need filming direction','No — fully animated/stock'] },
+    { id:'ve_duration', label:'Approximate final video length?', type:'select', options:['Under 30 seconds','30–60 seconds','1–3 minutes','3–5 minutes','5–10 minutes','10+ minutes'] },
+    { id:'ve_qty', label:'How many videos do you need?', type:'text', placeholder:'e.g. 4 videos' },
+    { id:'ve_style', label:'Describe the style/mood', type:'text', placeholder:'e.g. Cinematic, fast-paced, minimal, luxury, energetic...' },
+  ],
+  motiondesign: [
+    { id:'md_type', label:'What type of motion graphics?', type:'checkbox', options:['Logo animation','Explainer video','Social media animations','Title sequences','UI animations','Full animation (no live footage)'] },
+    { id:'md_duration', label:'Approximate duration per piece?', type:'select', options:['Under 10 seconds','10–30 seconds','30–60 seconds','1–3 minutes','3+ minutes'] },
+    { id:'md_refs', label:'Any style references?', type:'text', placeholder:'YouTube links, brand names, or describe the look...' },
+  ],
+  aiadcreation: [
+    { id:'ai_type', label:'What type of AI-generated ads?', type:'checkbox', options:['Static image ads','Video ads','UGC-style ads','Product showcases','Lifestyle/model ads'] },
+    { id:'ai_platforms', label:'Which ad platforms?', type:'checkbox', options:['Meta (Facebook/Instagram)','Google Display','TikTok','YouTube','LinkedIn','Other'] },
+    { id:'ai_qty', label:'How many ad creatives per batch?', type:'text', placeholder:'e.g. 20 creatives' },
+    { id:'ai_product', label:'Do you have product images or a brief we can work from?', type:'radio', options:['Yes, product images ready','Brief/concept only','Need full creative direction'] },
+    { id:'ai_variants', label:'Do you need A/B variants?', type:'radio', options:['Yes','No','Not sure'] },
+  ],
+  art3d: [
+    { id:'3d_style', label:'What style of 3D art?', type:'checkbox', options:['Photorealistic','Stylized/Cartoon','Abstract','Architectural visualization','Product renders','Character design'] },
+    { id:'3d_usage', label:'Where will the 3D art be used?', type:'checkbox', options:['Social media','Website','Advertising','Print','NFT/Digital art','Animation'] },
+    { id:'3d_qty', label:'How many 3D pieces do you need?', type:'text', placeholder:'e.g. 5 pieces' },
+    { id:'3d_refs', label:'Share visual references', type:'textarea', placeholder:'Links, artist names, or describe the look you want...' },
+  ],
+  animation3d: [
+    { id:'3danim_purpose', label:'What is the 3D animation for?', type:'radio', options:['Product showcase','Explainer/walkthrough','Architecture flythrough','Character animation','VFX/compositing','Brand intro'] },
+    { id:'3danim_duration', label:'Approximate duration?', type:'select', options:['Under 30 seconds','30–60 seconds','1–2 minutes','2–5 minutes','5+ minutes'] },
+    { id:'3danim_models', label:'Do you have 3D models ready?', type:'radio', options:['Yes','No — need modeling too','Partial'] },
+  ],
+  photography: [
+    { id:'photo_type', label:'What type of photography?', type:'checkbox', options:['Product photography','Portrait/Headshots','Event photography','Lifestyle/brand photography','Food photography','Architectural photography'] },
+    { id:'photo_location', label:'Location preference?', type:'radio', options:['Studio setup','On-location (your space)','Outdoor','Multiple locations'] },
+    { id:'photo_retouching', label:'Do you need post-production retouching?', type:'radio', options:['Yes — full retouching','Basic color correction only','No — RAW files only'] },
+    { id:'photo_qty', label:'Approximate number of final images needed?', type:'text', placeholder:'e.g. 30 images' },
+  ],
+  copywriting: [
+    { id:'copy_type', label:'What type of copywriting?', type:'checkbox', options:['Website copy','Brand messaging','Ad copy','Social media captions','Email campaigns','Product descriptions','Blog/Articles','Press releases'] },
+    { id:'copy_tone', label:'What tone of voice?', type:'radio', options:['Professional/Formal','Conversational/Friendly','Bold/Edgy','Luxury/Refined','Playful/Fun'] },
+    { id:'copy_qty', label:'Approximate volume?', type:'text', placeholder:'e.g. 5 web pages, 10 ads, 4 emails per month...' },
+    { id:'copy_guidelines', label:'Do you have a tone of voice guide?', type:'radio', options:['Yes','No','In progress'] },
+  ],
+  packaging: [
+    { id:'pack_product', label:'What type of product is being packaged?', type:'text', placeholder:'e.g. Cosmetics, food & beverage, clothing, electronics...' },
+    { id:'pack_type', label:'What type of packaging?', type:'checkbox', options:['Box','Bag','Bottle label','Pouch','Wrapper','Insert cards','Full packaging system'] },
+    { id:'pack_qty_sku', label:'How many SKUs/products need packaging?', type:'select', options:['1','2–5','6–10','10+'] },
+    { id:'pack_print', label:'Do you need print-ready files?', type:'radio', options:['Yes','No — concept only','Yes + need print coordination'] },
+  ],
+  exhibition: [
+    { id:'ex_type', label:'What type of project?', type:'radio', options:['Trade show booth','Pop-up activation','Product launch event','Brand installation','Retail space design'] },
+    { id:'ex_size', label:'Approximate space size?', type:'text', placeholder:'e.g. 9sqm booth, 200sqm store...' },
+    { id:'ex_date', label:'Event or opening date?', type:'text', placeholder:'Month/Year or specific date' },
+    { id:'ex_digital', label:'Any digital/interactive elements?', type:'radio', options:['Yes','No','Open to suggestions'] },
+  ],
+  uiux: [
+    { id:'ux_deliverable', label:'What is the research deliverable?', type:'checkbox', options:['User interviews','Persona development','Journey mapping','Usability testing','Information architecture','Competitive analysis','Full UX audit'] },
+    { id:'ux_product', label:'What product is being researched?', type:'text', placeholder:'Website, mobile app, SaaS tool...' },
+    { id:'ux_users', label:'Do you have access to users for research?', type:'radio', options:['Yes','No — need recruitment help','Partially'] },
+  ],
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let currentSection = 1;
+const totalSections = 6;
+const selectedServices = new Set();
+const formData = {};
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  buildProgressBar();
+  buildServicesGrid();
+  updateNav();
+  updateProgress();
+
+  // Client type toggle — called from delegated click handler
+  // (radio inputs don't fire 'change' reliably when label is clicked via JS)
+}
+
+function buildProgressBar() {
+  const wrap = document.getElementById('progressSteps');
+  const labels = ['Client Details','Background','Services','Questions','Planning','Review'];
+  wrap.innerHTML = labels.map((l,i) => `<div class="progress-step" id="ps${i+1}" title="${l}"></div>`).join('');
+}
+
+function buildServicesGrid() {
+  const grid = document.getElementById('servicesGrid');
+    const imgMap = {
+    "posters":          "https://picsum.photos/seed/poster/400/220",
+    "brandguidelines":  "https://picsum.photos/seed/brandguide/400/220",
+    "brandbook":        "https://picsum.photos/seed/brandbook/400/220",
+    "logodesign":       "https://picsum.photos/seed/logodesign/400/220",
+    "pitchdeck":        "https://picsum.photos/seed/pitchdeck/400/220",
+    "offlinemarketing": "https://picsum.photos/seed/flyers/400/220",
+    "socialcontent":    "https://picsum.photos/seed/social/400/220",
+    "digitalmarketing": "https://picsum.photos/seed/digital/400/220",
+    "websitedesign":    "https://picsum.photos/seed/webdesign/400/220",
+    "appdesign":        "https://picsum.photos/seed/appdesign/400/220",
+    "websitedev":       "https://picsum.photos/seed/webdev/400/220",
+    "appdev":           "https://picsum.photos/seed/appdev/400/220",
+    "videoediting":     "https://picsum.photos/seed/video/400/220",
+    "motiondesign":     "https://picsum.photos/seed/motion/400/220",
+    "aiadcreation":     "https://picsum.photos/seed/aiad/400/220",
+    "art3d":            "https://picsum.photos/seed/threed/400/220",
+    "animation3d":      "https://picsum.photos/seed/anim3d/400/220",
+    "photography":      "https://picsum.photos/seed/photo/400/220",
+    "copywriting":      "https://picsum.photos/seed/writing/400/220",
+    "packaging":        "https://picsum.photos/seed/packaging/400/220",
+    "exhibition":       "https://picsum.photos/seed/exhibition/400/220",
+    "uiux":             "https://picsum.photos/seed/uiux/400/220"
+  };
+  grid.innerHTML = SERVICES.map(s => {
+    const img = imgMap[s.id] || '';
+    // Use an img tag to load the image, then set it as background on load
+    return `
+    <div class="service-card" id="svc_${s.id}" onclick="toggleService('${s.id}')">
+      <img class="svc-bg-img" 
+           src="${img}" 
+           alt=""
+           loading="lazy"
+           onload="this.parentElement.style.backgroundImage='url('+JSON.stringify(this.src)+')'"
+           onerror="this.remove()"
+           style="display:none">
+      <div class="svc-card-inner">
+        <div class="svc-cat">${s.cat}</div>
+        <div class="svc-name">${s.name}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Append the Others card
+  grid.innerHTML += `
+    <div class="service-card others-card" id="svc_others" onclick="toggleOthers()">
+      <div class="svc-card-inner">
+        <div class="svc-plus">+</div>
+        <div class="svc-name">Others</div>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// SELECTION HELPERS
+// ============================================================
+function selectRadio(el, name) {
+  document.querySelectorAll('.option-btn[data-radio="' + name + '"]').forEach(function(b) {
+    b.classList.remove('selected');
+    var inp = b.querySelector('input');
+    if (inp) inp.checked = false;
+  });
+  el.classList.add('selected');
+  var input = el.querySelector('input');
+  if (input) input.checked = true;
+}
+
+function selectCheckbox(el) {
+  el.classList.toggle('selected');
+  var input = el.querySelector('input');
+  if (input) input.checked = el.classList.contains('selected');
+}
+
+// Delegated event handler — catches ALL interactions including dynamically built elements
+document.addEventListener('click', function(e) {
+  // Option buttons
+  var btn = e.target.closest('.option-btn');
+  if (btn) {
+    if (btn.dataset.radio) {
+      e.preventDefault();
+      selectRadio(btn, btn.dataset.radio);
+      if (btn.dataset.radio === 'clientType') toggleClientFields(btn.dataset.val);
+    } else if (btn.dataset.check) {
+      e.preventDefault();
+      selectCheckbox(btn);
+    }
+    return;
+  }
+  // Add More button
+  var addBtn = e.target.closest('[data-addmorebtn]');
+  if (addBtn) {
+    e.preventDefault();
+    addMoreOption(addBtn.dataset.addmorebtn);
+    return;
+  }
+  // Others add button
+  if (e.target.closest('.others-add-btn')) {
+    e.preventDefault();
+    addCustomService();
+    return;
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Enter') return;
+  // addmore inputs
+  var addInput = e.target.closest('[data-addmore]');
+  if (addInput) {
+    e.preventDefault();
+    addMoreOption(addInput.dataset.addmore);
+    return;
+  }
+  // others input
+  if (e.target.id === 'othersInput') {
+    e.preventDefault();
+    addCustomService();
+    return;
+  }
+});
+
+function toggleService(id) {
+  const card = document.getElementById('svc_' + id);
+  if (selectedServices.has(id)) {
+    selectedServices.delete(id);
+    card.classList.remove('selected');
+  } else {
+    selectedServices.add(id);
+    card.classList.add('selected');
+  }
+}
+
+// Custom "Others" logic
+let customServices = [];
+
+function toggleOthers() {
+  const card = document.getElementById('svc_others');
+  const panel = document.getElementById('othersPanel');
+  const isOpen = panel.classList.contains('visible');
+  if (isOpen) {
+    panel.classList.remove('visible');
+    card.classList.remove('selected');
+    // Remove all custom services from selectedServices
+    customServices.forEach(cs => selectedServices.delete('custom_' + cs.id));
+  } else {
+    panel.classList.add('visible');
+    card.classList.add('selected');
+    document.getElementById('othersInput').focus();
+    // Re-add any existing custom services
+    customServices.forEach(cs => selectedServices.add('custom_' + cs.id));
+  }
+}
+
+function addCustomService() {
+  const input = document.getElementById('othersInput');
+  const name = input.value.trim();
+  if (!name) return;
+  const id = 'cs_' + Date.now();
+  customServices.push({ id, name });
+  selectedServices.add('custom_' + id);
+  renderCustomTags();
+  input.value = '';
+  input.focus();
+}
+
+function removeCustomService(id) {
+  customServices = customServices.filter(cs => cs.id !== id);
+  selectedServices.delete('custom_' + id);
+  renderCustomTags();
+  if (customServices.length === 0) {
+    // keep panel open so they can add more
+  }
+}
+
+function renderCustomTags() {
+  const list = document.getElementById('customServicesList');
+  list.innerHTML = customServices.map(cs => `
+    <div class="custom-svc-tag" id="tag_${cs.id}">
+      ${cs.name}
+      <button onclick="removeCustomService('${cs.id}')" title="Remove">×</button>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goNext() {
+  if (!validateSection(currentSection)) return;
+  collectSection(currentSection);
+
+  if (currentSection === 3) buildServiceQuestions();
+  if (currentSection === 5) buildReview();
+
+  currentSection++;
+  updateNav();
+  updateProgress();
+  scrollTop();
+}
+
+function goBack() {
+  currentSection--;
+  updateNav();
+  updateProgress();
+  scrollTop();
+}
+
+function scrollTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateNav() {
+  document.querySelectorAll('.section').forEach((s, i) => {
+    s.classList.toggle('active', i + 1 === currentSection);
+  });
+
+  const btnBack = document.getElementById('btnBack');
+  const btnNext = document.getElementById('btnNext');
+  const btnSubmit = document.getElementById('btnSubmit');
+
+  btnBack.style.display = currentSection > 1 ? 'block' : 'none';
+  btnNext.style.display = currentSection < totalSections ? 'block' : 'none';
+  btnSubmit.style.display = currentSection === totalSections ? 'block' : 'none';
+}
+
+function updateProgress() {
+  const label = document.getElementById('progressLabel');
+  const labels = ['Client Details','Background','Services','Service Questions','Planning','Review'];
+  label.textContent = `Step ${currentSection} of ${totalSections} — ${labels[currentSection-1]}`;
+  for (let i = 1; i <= totalSections; i++) {
+    const el = document.getElementById('ps' + i);
+    if (!el) continue;
+    el.classList.remove('active','done');
+    if (i === currentSection) el.classList.add('active');
+    else if (i < currentSection) el.classList.add('done');
+  }
+}
+
+// ============================================================
+// VALIDATION — disabled, all sections pass freely
+// ============================================================
+function validateSection(sec) {
+  return true;
+}
+
+// ============================================================
+// COLLECT DATA
+// ============================================================
+function collectSection(sec) {
+  const get = id => document.getElementById(id)?.value || '';
+  const getRadio = name => document.querySelector(`[name="${name}"]:checked`)?.value || '';
+  const getChecked = name => Array.from(document.querySelectorAll(`[name="${name}"]:checked`)).map(c=>c.value).join(', ');
+
+  if (sec === 1) {
+    formData.clientType    = getRadio('clientType');
+    // Company fields
+    formData.companyName    = get('companyName');
+    formData.industry       = get('industry');
+    formData.companyWebsite = get('companyWebsite');
+    formData.companyAddress = get('companyAddress');
+    formData.companyEmail   = get('companyEmail');
+    formData.companyPhone   = get('companyPhone');
+    formData.authPerson     = get('authPerson');
+    formData.jobTitle       = get('jobTitle');
+    formData.authEmail      = get('authEmail');
+    formData.authPhone      = get('authPhone');
+    // Individual fields
+    formData.indName        = get('indName');
+    formData.indRole        = get('indRole');
+    formData.indEmail       = get('indEmail');
+    formData.indPhone       = get('indPhone');
+    formData.indLocation    = get('indLocation');
+    formData.indWebsite     = get('indWebsite');
+    // Shared
+    formData.email          = formData.clientType === 'Company' ? get('companyEmail') : get('indEmail');
+    formData.phone          = formData.clientType === 'Company' ? get('companyPhone') : get('indPhone');
+    formData.location       = formData.clientType === 'Company' ? get('companyAddress') : get('indLocation');
+    formData.referral       = get('referral');
+  }
+  if (sec === 2) {
+    formData.businessDesc = get('businessDesc');
+    formData.targetAudience = get('targetAudience');
+    formData.competitors = get('competitors');
+    formData.uniqueness = get('uniqueness');
+    formData.brandValues = get('brandValues');
+    formData.brandAssets = getRadio('brandAssets');
+  }
+  if (sec === 3) {
+    formData.services = Array.from(selectedServices).join(', ');
+  }
+  if (sec === 4) {
+    const GQ_LABELS = [
+      'What is the main purpose or goal of this service?',
+      'Who is the target audience for this deliverable?',
+      'What is the final deliverable you expect?',
+      'Describe the style, tone or mood you are looking for',
+      'Do you have any references or examples you like?',
+      'What assets or materials can you provide?',
+      'What is the scale or quantity of work?',
+      'Where will this be used or seen?',
+      'How involved do you want to be in the creative process?',
+      'How many rounds of revisions do you expect?',
+      'Any restrictions, sensitivities or things to avoid?',
+      'Anything else we should know before starting?'
+    ];
+    const GQ_IDS = ['gen_purpose','gen_audience','gen_deliverable','gen_style','gen_refs','gen_assets','gen_size','gen_platform','gen_collab','gen_revision','gen_sensitive','gen_extra'];
+    formData.serviceAnswers = {};
+    Array.from(selectedServices).forEach(function(svcId) {
+      if (svcId.startsWith('custom_')) {
+        var csId = svcId.replace('custom_', '');
+        var cs = customServices.find(function(c) { return c.id === csId; });
+        if (!cs) return;
+        formData.serviceAnswers[svcId] = { _name: cs.name };
+        GQ_IDS.forEach(function(qid, idx) {
+          var uid = qid + '_' + csId;
+          var radioEl = document.querySelector('[name="' + uid + '"]:checked');
+          var radioVal = radioEl ? radioEl.value : '';
+          var inputEl = document.getElementById(uid);
+          var inputVal = inputEl ? (inputEl.value || '') : '';
+          formData.serviceAnswers[svcId][GQ_LABELS[idx]] = radioVal || inputVal;
+        });
+        return;
+      }
+      var qs = SERVICE_QUESTIONS[svcId] || [];
+      formData.serviceAnswers[svcId] = {};
+      qs.forEach(function(q) {
+        var val = '';
+        if (q.type === 'radio') {
+          var el = document.querySelector('[name="' + q.id + '"]:checked');
+          val = el ? el.value : '';
+        } else if (q.type === 'checkbox') {
+          val = Array.from(document.querySelectorAll('[name="' + q.id + '"]:checked')).map(function(c){return c.value;}).join(', ');
+        } else {
+          var el2 = document.getElementById(q.id);
+          val = el2 ? (el2.value || '') : '';
+        }
+        formData.serviceAnswers[svcId][q.label] = val;
+      });
+    });
+  }
+    if (sec === 5) {
+    formData.timeline = getRadio('timeline');
+    formData.deadlineDate = get('deadlineDate');
+    formData.priority = getRadio('priority');
+    formData.budget = get('budget');
+    formData.prevAgency = getRadio('prevAgency');
+    formData.communication = getChecked('comm');
+    formData.successLooks = get('successLooks');
+    formData.extraNotes = get('extraNotes');
+  }
+}
+
+// ============================================================
+// BUILD SERVICE QUESTIONS
+// ============================================================
+function buildServiceQuestions() {
+  var wrap = document.getElementById('serviceQuestionsWrap');
+  if (selectedServices.size === 0) { wrap.innerHTML = '<p>No services selected.</p>'; return; }
+
+  var GQ = [
+    { id:'gen_purpose',   label:'What is the main purpose or goal of this service?',       type:'textarea', placeholder:'What are you trying to achieve? What problem does it solve?' },
+    { id:'gen_audience',  label:'Who is the target audience for this deliverable?',         type:'text',     placeholder:'e.g. Young professionals, existing customers, investors...' },
+    { id:'gen_deliverable',label:'What is the final deliverable you expect?',               type:'textarea', placeholder:'Describe what you want to receive — files, formats, outputs...' },
+    { id:'gen_style',     label:'Describe the style, tone or mood you are looking for',     type:'text',     placeholder:'e.g. Bold and energetic, clean and minimal, warm and approachable...' },
+    { id:'gen_refs',      label:'Do you have any references or examples you like?',         type:'textarea', placeholder:'Links, names, or a description of something that inspires you...' },
+    { id:'gen_assets',    label:'What assets or materials can you provide?',                type:'text',     placeholder:'e.g. Logo files, photos, written content, existing designs...' },
+    { id:'gen_size',      label:'What is the scale or quantity of work?',                   type:'text',     placeholder:'e.g. 1 piece, a series of 5, ongoing monthly, full campaign...' },
+    { id:'gen_platform',  label:'Where will this be used or seen?',                         type:'text',     placeholder:'e.g. Social media, website, print, physical space, broadcast...' },
+    { id:'gen_collab',    label:'How involved do you want to be in the creative process?',  type:'radio',    options:['Hands-off — trust your team fully','Occasional check-ins','Closely involved at every stage'] },
+    { id:'gen_revision',  label:'How many rounds of revisions do you expect?',              type:'select',   options:['1 round','2 rounds','3 rounds','Unlimited until perfect','Not sure'] },
+    { id:'gen_sensitive', label:'Any restrictions, sensitivities or things to avoid?',      type:'textarea', placeholder:'Colours to avoid, competitor names, content restrictions...' },
+    { id:'gen_extra',     label:'Anything else we should know before starting?',            type:'textarea', placeholder:'Special requirements, context, or anything on your mind...' }
+  ];
+
+  var html = '';
+
+  Array.from(selectedServices).forEach(function(svcId) {
+
+    // ── Custom "Others" service ──
+    if (svcId.startsWith('custom_')) {
+      var csId = svcId.replace('custom_', '');
+      var cs = customServices.find(function(c) { return c.id === csId; });
+      if (!cs) return;
+      html += '<div class="card" style="margin-bottom:20px">';
+      html += '<div style="font-family:\'League Gothic\',sans-serif;font-size:30px;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e8e8e4;padding-bottom:12px">';
+      html += '<span>&#10022;</span> ' + cs.name;
+      html += '</div>';
+      GQ.forEach(function(q) {
+        var uid = q.id + '_' + csId;
+        html += '<div class="field"><label>' + q.label + '</label>';
+        if (q.type === 'text') {
+          html += '<input type="text" id="' + uid + '" placeholder="' + (q.placeholder || '') + '">';
+        } else if (q.type === 'textarea') {
+          html += '<textarea id="' + uid + '" placeholder="' + (q.placeholder || '') + '"></textarea>';
+        } else if (q.type === 'select') {
+          html += '<select id="' + uid + '"><option value="">Select...</option>';
+          q.options.forEach(function(o) { html += '<option>' + o + '</option>'; });
+          html += '</select>';
+        } else if (q.type === 'radio') {
+          html += '<div class="option-group">';
+          q.options.forEach(function(o) {
+            html += '<label class="option-btn" data-radio="'+uid+'" data-val="'+o+'"><input type="radio" name="'+uid+'" value="'+o+'"><span class="dot"></span>'+o+'</label>';
+          });
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+      return;
+    }
+
+    // ── Standard service ──
+    var svc = SERVICES.find(function(s) { return s.id === svcId; });
+    var qs = SERVICE_QUESTIONS[svcId] || [];
+    if (!qs.length) return;
+
+    html += '<div class="card" style="margin-bottom:20px">';
+    html += '<div style="font-family:\'League Gothic\',sans-serif;font-size:30px;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e8e8e4;padding-bottom:12px">';
+    html += '<span>' + (svc ? svc.icon : '') + '</span> ' + (svc ? svc.name : svcId);
+    html += '</div>';
+
+    qs.forEach(function(q) {
+      html += '<div class="field"><label>' + q.label + '</label>';
+      if (q.type === 'text') {
+        html += '<input type="text" id="' + q.id + '" placeholder="' + (q.placeholder || '') + '">';
+      } else if (q.type === 'textarea') {
+        html += '<textarea id="' + q.id + '" placeholder="' + (q.placeholder || '') + '"></textarea>';
+      } else if (q.type === 'select') {
+        html += '<select id="' + q.id + '"><option value="">Select...</option>';
+        q.options.forEach(function(o) { html += '<option>' + o + '</option>'; });
+        html += '</select>';
+      } else if (q.type === 'radio') {
+        html += '<div class="option-group">';
+        q.options.forEach(function(o) {
+          html += '<label class="option-btn" data-radio="'+q.id+'" data-val="'+o+'"><input type="radio" name="'+q.id+'" value="'+o+'"><span class="dot"></span>'+o+'</label>';
+        });
+        html += '</div>';
+      } else if (q.type === 'checkbox') {
+        html += '<div class="option-group">';
+        q.options.forEach(function(o) {
+          html += '<label class="option-btn" data-check="'+q.id+'" data-val="'+o+'"><input type="checkbox" name="'+q.id+'" value="'+o+'"><span class="check"></span>'+o+'</label>';
+        });
+        html += '</div>';
+      } else if (q.type === 'checkbox-addmore') {
+        html += '<div class="option-group" id="cg_'+q.id+'">';
+        q.options.forEach(function(o) {
+          html += '<label class="option-btn" data-check="'+q.id+'" data-val="'+o+'"><input type="checkbox" name="'+q.id+'" value="'+o+'"><span class="check"></span>'+o+'</label>';
+        });
+        html += '</div>';
+        html += '<div class="addmore-row">';
+        html += '<input type="text" class="addmore-input" id="am_'+q.id+'" data-addmore="'+q.id+'" placeholder="Add custom option...">';
+        html += '<button class="addmore-btn" data-addmorebtn="'+q.id+'">+ Add</button>';
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+
+  wrap.innerHTML = html || '<p style="color:var(--muted)">No specific questions for your selections.</p>';
+}
+
+function buildReview() {
+  collectSection(4);
+  collectSection(5);
+
+  const clientName = formData.clientType === 'Company'
+    ? `${formData.companyName} (${formData.authPerson})`
+    : formData.indName;
+
+  const svcNames = Array.from(selectedServices).map(id => {
+    const s = SERVICES.find(x => x.id === id);
+    return s ? `${s.icon} ${s.name}` : id;
+  }).join('<br>');
+
+  let svcQhtml = '';
+  if (formData.serviceAnswers) {
+    Object.entries(formData.serviceAnswers).forEach(([svcId, answers]) => {
+      const svc = SERVICES.find(s => s.id === svcId);
+      svcQhtml += `<div class="review-section">
+        <div class="review-section-title">${svc?.icon} ${svc?.name}</div>`;
+      Object.entries(answers).forEach(([q, a]) => {
+        if (a) svcQhtml += `<div class="review-row"><div class="review-q">${q}</div><div class="review-a">${a}</div></div>`;
+      });
+      svcQhtml += `</div>`;
+    });
+  }
+
+  document.getElementById('reviewContent').innerHTML = `
+    <div class="notice"><strong>Please review carefully.</strong> If anything is incorrect, click <strong>← Back</strong> to edit before submitting.</div>
+
+    <div class="review-section">
+      <div class="review-section-title">📋 Client Details</div>
+      <div class="review-row"><div class="review-q">Client Type</div><div class="review-a">${formData.clientType}</div></div>
+      <div class="review-row"><div class="review-q">Name</div><div class="review-a">${clientName}</div></div>
+      ${formData.clientType==='Company'?`<div class="review-row"><div class="review-q">Company</div><div class="review-a">${formData.companyName} · ${formData.industry}</div></div>`:''}
+      <div class="review-row"><div class="review-q">Email</div><div class="review-a">${formData.email}</div></div>
+      <div class="review-row"><div class="review-q">Phone</div><div class="review-a">${formData.phone}</div></div>
+      <div class="review-row"><div class="review-q">Location</div><div class="review-a">${formData.location}</div></div>
+    </div>
+
+    <div class="review-section">
+      <div class="review-section-title">🏢 Business Background</div>
+      <div class="review-row"><div class="review-q">About Business</div><div class="review-a">${formData.businessDesc}</div></div>
+      <div class="review-row"><div class="review-q">Target Audience</div><div class="review-a">${formData.targetAudience}</div></div>
+      <div class="review-row"><div class="review-q">Brand Values</div><div class="review-a">${formData.brandValues}</div></div>
+      <div class="review-row"><div class="review-q">Brand Assets</div><div class="review-a">${formData.brandAssets}</div></div>
+    </div>
+
+    <div class="review-section">
+      <div class="review-section-title">🎯 Selected Services</div>
+      <div class="review-row"><div class="review-q">Services</div><div class="review-a">${svcNames}</div></div>
+    </div>
+
+    ${svcQhtml}
+
+    <div class="review-section">
+      <div class="review-section-title">📅 Timeline & Budget</div>
+      <div class="review-row"><div class="review-q">Timeline</div><div class="review-a">${formData.timeline}</div></div>
+      <div class="review-row"><div class="review-q">Deadline</div><div class="review-a">${formData.deadlineDate||'Not specified'}</div></div>
+      <div class="review-row"><div class="review-q">Priority</div><div class="review-a">${formData.priority}</div></div>
+      <div class="review-row"><div class="review-q">Budget</div><div class="review-a">${formData.budget}</div></div>
+      <div class="review-row"><div class="review-q">Communication</div><div class="review-a">${formData.communication}</div></div>
+      <div class="review-row"><div class="review-q">Success Looks Like</div><div class="review-a">${formData.successLooks}</div></div>
+      <div class="review-row"><div class="review-q">Extra Notes</div><div class="review-a">${formData.extraNotes||'—'}</div></div>
+    </div>
+  `;
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+function showConfirm() {
+  document.getElementById('confirmModal').classList.add('active');
+}
+function closeModal() {
+  document.getElementById('confirmModal').classList.remove('active');
+}
+
+function submitForm() {
+  closeModal();
+
+  // Generate reference number
+  const ref = 'CSA-' + Date.now().toString(36).toUpperCase();
+  formData.refNumber = ref;
+  formData.submittedAt = new Date().toLocaleString();
+
+  // Send to Google Apps Script webhook
+  const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycby5WHWQ8-EOkZrqzJSnlfK2GWDmweCw19THaqwR5nleIddv2xmPaKJ3ozQgajwpodlAnQ/exec';
+
+  // Show success immediately (the webhook is fire-and-forget)
+  showSuccess(ref);
+
+  // Fire the webhook
+  if (WEBHOOK_URL !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData),
+      mode: 'no-cors'
+    }).catch(e => console.log('Webhook error:', e));
+  } else {
+    // Log for demo purposes
+    console.log('FORM SUBMISSION:', JSON.stringify(formData, null, 2));
+  }
+}
+
+function showSuccess(ref) {
+  document.getElementById('navBtns').style.display = 'none';
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('successScreen').classList.add('active');
+  document.getElementById('refNumber').textContent = 'REF — ' + ref;
+
+  // Update progress to all done
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById('ps' + i);
+    if (el) { el.classList.remove('active'); el.classList.add('done'); }
+  }
+  document.getElementById('progressLabel').textContent = 'Submitted ✓';
+}
+
+// ============================================================
+// START
+// ============================================================
+
+function toggleClientFields(type) {
+  var cf = document.getElementById('companyFields');
+  var ind = document.getElementById('individualFields');
+  if (cf)  cf.style.display  = type === 'Company'    ? 'block' : 'none';
+  if (ind) ind.style.display = type === 'Individual' ? 'block' : 'none';
+}
+
+function addMoreOption(qid) {
+  var input = document.getElementById('am_' + qid);
+  if (!input) return;
+  var val = input.value.trim();
+  if (!val) return;
+  var group = document.getElementById('cg_' + qid);
+  if (!group) return;
+  var label = document.createElement('label');
+  label.className = 'option-btn';
+  label.setAttribute('data-check', qid);
+  label.setAttribute('data-val', val);
+  label.innerHTML = '<input type="checkbox" name="'+qid+'" value="'+val+'" checked><span class="check" style="background:#BAFE00;border-color:#BAFE00"></span>' + val;
+  label.classList.add('selected');
+  group.appendChild(label);
+  input.value = '';
+  input.focus();
+}
+
+init();
+</script>
+
+</body>
+</html>
